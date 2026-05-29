@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Monte seu Treino | Angélica Moura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:      #07070d;
+  --bg2:     #0d0d1a;
+  --surface: rgba(255,255,255,.04);
+  --line:    rgba(255,255,255,.07);
+  --purple:  #6D28D9;
+  --lilac:   #a78bfa;
+  --white:   #f5f5f7;
+  --sub:     rgba(245,245,247,.4);
+  --ease:    cubic-bezier(.22,1,.36,1);
+}
+
+html { background: var(--bg); height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--white);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 40% at 50% -5%, rgba(109,40,217,.1) 0%, transparent 55%);
+}
+
+/* ── Shell ── */
+.app {
+  position: relative; z-index: 1;
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  max-width: 480px; margin: 0 auto;
+}
+
+/* ── Header ── */
+.app-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(7,7,13,.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 14px 24px 0;
+  display: none;
+}
+.app-header.visible { display: block; }
+
+.header-top {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.back-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--sub); flex-shrink: 0;
+  transition: color .18s ease, border-color .18s ease;
+}
+.back-btn:hover { color: var(--white); border-color: rgba(167,139,250,.3); }
+.back-btn.hidden { visibility: hidden; pointer-events: none; }
+.step-counter {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(167,139,250,.5);
+}
+.header-brand {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-size: 12px; font-style: italic; color: rgba(255,255,255,.2);
+}
+.prog { height: 2px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
+.prog-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--lilac));
+  transition: width .4s var(--ease);
+}
+
+/* ── Steps wrapper ── */
+.steps-wrap {
+  flex: 1; position: relative; overflow: hidden;
+}
+.step {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 36px 24px 32px;
+  overflow-y: auto; overflow-x: hidden;
+  opacity: 0; pointer-events: none;
+}
+.step.active {
+  opacity: 1; pointer-events: auto;
+  animation: stepIn .32s var(--ease) both;
+}
+.step.exit-left  { animation: exitLeft  .24s var(--ease) both; }
+.step.exit-right { animation: exitRight .24s var(--ease) both; }
+
+@keyframes stepIn    { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes stepInRev { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@keyframes exitLeft  { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes exitRight { to { opacity: 0; transform: translateX(32px); } }
+
+/* ── Welcome ── */
+.step-welcome {
+  align-items: center; justify-content: center; text-align: center;
+}
+.welcome-av {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(140deg, #6D28D9 0%, #4C1D95 100%);
+  border: 1px solid rgba(167,139,250,.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+}
+.welcome-av span {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 600; font-style: italic;
+  color: rgba(255,255,255,.9);
+}
+.welcome-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 700; line-height: 1.2;
+  letter-spacing: -.3px; margin-bottom: 12px;
+}
+.welcome-sub {
+  font-size: 14px; color: var(--sub); line-height: 1.7;
+  max-width: 290px; margin: 0 auto 28px;
+}
+.welcome-chips {
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px;
+}
+.chip {
+  padding: 5px 12px; border-radius: 100px;
+  background: rgba(109,40,217,.1); border: 1px solid rgba(167,139,250,.2);
+  font-size: 11px; font-weight: 500; color: rgba(167,139,250,.8);
+}
+
+/* ── Question ── */
+.q-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(167,139,250,.5); margin-bottom: 10px;
+}
+.q-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 5vw, 26px); font-weight: 700;
+  line-height: 1.2; letter-spacing: -.3px; margin-bottom: 6px;
+}
+.q-sub {
+  font-size: 13px; color: var(--sub); line-height: 1.65; margin-bottom: 28px;
+}
+
+/* ── Options ── */
+.opts { display: flex; flex-direction: column; gap: 9px; }
+.opts.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.opts.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+
+.opt {
+  padding: 15px 17px; border-radius: 12px;
+  background: var(--surface); border: 1.5px solid var(--line);
+  cursor: pointer; display: flex; align-items: center; gap: 13px;
+  transition: border-color .18s ease, background .18s ease, transform .15s var(--ease);
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.opt:active { transform: scale(.97); }
+.opt:hover  { border-color: rgba(167,139,250,.2); background: rgba(109,40,217,.06); }
+.opt.sel    { border-color: rgba(167,139,250,.55); background: rgba(109,40,217,.16); }
+
+/* Body type cards */
+.opt.body-card {
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 22px 10px; gap: 10px;
+}
+.body-fig { color: rgba(167,139,250,.5); transition: color .18s ease; }
+.opt.sel .body-fig { color: var(--lilac); }
+
+/* Frequency pills */
+.opt.freq-pill {
+  flex-direction: column; justify-content: center;
+  padding: 18px 8px; text-align: center; gap: 3px;
+}
+.freq-n {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 700; color: var(--white); line-height: 1;
+}
+.freq-l { font-size: 10px; color: var(--sub); letter-spacing: 1px; }
+
+/* Option inner */
+.opt-ico {
+  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  background: rgba(109,40,217,.1); border: 1px solid rgba(167,139,250,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(167,139,250,.6); transition: background .18s ease, color .18s ease;
+}
+.opt.sel .opt-ico { background: rgba(109,40,217,.25); color: var(--lilac); }
+.opt-body { flex: 1; }
+.opt-name { font-size: 13.5px; font-weight: 700; color: var(--white); line-height: 1.3; }
+.opt-desc { font-size: 11.5px; color: var(--sub); margin-top: 2px; line-height: 1.4; }
+.opt-name-center { font-size: 12.5px; font-weight: 700; color: var(--white); }
+.opt-desc-center { font-size: 10.5px; color: var(--sub); margin-top: 2px; line-height: 1.3; }
+
+/* ── Form ── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.form-row.full { grid-template-columns: 1fr; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: rgba(167,139,250,.5);
+}
+.field input {
+  width: 100%; padding: 13px 15px; border-radius: 9px;
+  background: var(--surface); border: 1.5px solid var(--line);
+  font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+  color: var(--white); outline: none;
+  transition: border-color .18s ease, background .18s ease;
+  -webkit-appearance: none; appearance: none;
+}
+.field input::placeholder { color: rgba(255,255,255,.18); font-weight: 400; font-size: 14px; }
+.field input:focus { border-color: rgba(167,139,250,.45); background: rgba(109,40,217,.07); }
+
+/* ── CTA ── */
+.cta-wrap { margin-top: auto; padding-top: 28px; }
+.btn-main {
+  width: 100%; padding: 15px 20px; border-radius: 10px;
+  background: var(--purple); border: none;
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+  color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .18s ease, transform .2s var(--ease), opacity .18s ease;
+  text-decoration: none;
+}
+.btn-main:hover { background: #5B21B6; transform: translateY(-1px); }
+.btn-main:active { transform: scale(.98); }
+.btn-main:disabled { opacity: .3; cursor: default; transform: none !important; }
+.btn-ghost {
+  width: 100%; padding: 14px 20px; border-radius: 10px;
+  background: transparent; border: 1.5px solid var(--line);
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--sub); cursor: pointer; margin-top: 10px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: border-color .18s ease, color .18s ease; text-decoration: none;
+}
+.btn-ghost:hover { border-color: rgba(167,139,250,.25); color: var(--white); }
+
+/* ── Result ── */
+.result-top { text-align: center; margin-bottom: 24px; }
+.result-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+  background: rgba(109,40,217,.15); border: 1px solid rgba(167,139,250,.25);
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(167,139,250,.85);
+}
+.result-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lilac); box-shadow: 0 0 6px var(--lilac);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+.result-name {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 700; color: var(--white); margin-bottom: 4px;
+}
+.result-type { font-size: 13px; color: var(--sub); }
+.result-cards { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+.result-card {
+  padding: 17px 18px; border-radius: 11px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 13px;
+}
+.result-ico {
+  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(109,40,217,.14); border: 1px solid rgba(167,139,250,.14);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(167,139,250,.75);
+}
+.result-card-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(167,139,250,.45); margin-bottom: 3px;
+}
+.result-card-val {
+  font-size: 13px; font-weight: 700; color: var(--white); line-height: 1.45;
+}
+.result-note {
+  font-size: 11.5px; color: rgba(255,255,255,.22);
+  text-align: center; line-height: 1.65; padding: 0 4px; margin-bottom: 4px;
+}
+
+/* ── Tracking section ── */
+.tracking-header {
+  display: flex; align-items: center; gap: 10px; margin: 20px 0 14px;
+}
+.tracking-header-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(167,139,250,.2), transparent);
+}
+.tracking-header span {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(167,139,250,.4);
+  white-space: nowrap;
+}
+.tracking-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.tracking-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 12.5px; color: rgba(255,255,255,.6); line-height: 1.4;
+}
+.tracking-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(167,139,250,.4); flex-shrink: 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 380px) {
+  .step { padding: 28px 18px 28px; }
+  .app-header { padding: 12px 18px 0; }
+  .opts.grid-3 { gap: 6px; }
+  .opt.body-card { padding: 16px 6px; }
+  .freq-n { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="app-header" id="appHeader">
+    <div class="header-top">
+      <button class="back-btn hidden" id="backBtn" aria-label="Voltar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="step-counter" id="stepCounter">Passo 1 de 5</div>
+      <div class="header-brand">Angélica Moura</div>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="steps-wrap">
+
+    <!-- STEP 0 — Welcome -->
+    <div class="step step-welcome active" id="s0">
+      <div class="welcome-av"><span>AM</span></div>
+      <h1 class="welcome-title">Vamos montar<br>o seu treino</h1>
+      <p class="welcome-sub">5 perguntas rápidas. No final você recebe um programa personalizado e pode falar direto com a Angélica.</p>
+      <div class="welcome-chips">
+        <span class="chip">Musculação</span>
+        <span class="chip">Mulheres 40+</span>
+        <span class="chip">Recife, PE</span>
+      </div>
+      <div class="cta-wrap" style="padding-top:0; width:100%;">
+        <button class="btn-main" id="startBtn">
+          Começar agora
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 1 — Tipo físico -->
+    <div class="step" id="s1">
+      <div class="q-label">Passo 1 de 5</div>
+      <h2 class="q-title">Como você descreveria seu corpo hoje?</h2>
+      <p class="q-sub">Seja honesta — isso define o ponto de partida do seu programa.</p>
+
+      <div class="opts grid-3" id="bodyOpts">
+
+        <div class="opt body-card" data-val="leve">
+          <div class="body-fig">
+            <svg width="40" height="76" viewBox="0 0 40 76" fill="currentColor">
+              <ellipse cx="20" cy="8" rx="7" ry="8"/>
+              <path d="M13 16c-2 0-4 2-4 4l-2 24h4l-2 10h22l-2-10h4l-2-24c0-2-2-4-4-4z"/>
+              <rect x="11" y="54" width="7" height="18" rx="3.5"/>
+              <rect x="22" y="54" width="7" height="18" rx="3.5"/>
+            </svg>
+          </div>
+          <div class="opt-name-center">Magra</div>
+          <div class="opt-desc-center">Pouca massa muscular e gordura</div>
+        </div>
+
+        <div class="opt body-card" data-val="media">
+          <div class="body-fig">
+            <svg width="40" height="76" viewBox="0 0 40 76" fill="currentColor">
+              <ellipse cx="20" cy="8" rx="8" ry="8"/>
+              <path d="M12 16c-3 0-5 2-5 5l-2 23h5l-3 10h26l-3-10h5l-2-23c0-3-2-5-5-5z"/>
+              <rect x="10" y="54" width="8" height="18" rx="4"/>
+              <rect x="22" y="54" width="8" height="18" rx="4"/>
+            </svg>
+          </div>
+          <div class="opt-name-center">Média</div>
+          <div class="opt-desc-center">Proporcional com alguma gordura</div>
+        </div>
+
+        <div class="opt body-card" data-val="volume">
+          <div class="body-fig">
+            <svg width="40" height="76" viewBox="0 0 40 76" fill="currentColor">
+              <ellipse cx="20" cy="8" rx="9" ry="8"/>
+              <path d="M11 16c-4 0-7 3-7 6l-1 22h7l-5 10h28l-5-10h7l-1-22c0-3-3-6-7-6z"/>
+              <rect x="8" y="54" width="10" height="18" rx="4"/>
+              <rect x="22" y="54" width="10" height="18" rx="4"/>
+            </svg>
+          </div>
+          <div class="opt-name-center">Com volume</div>
+          <div class="opt-desc-center">Mais gordura corporal</div>
+        </div>
+
+      </div>
+      <div class="cta-wrap"><button class="btn-main" id="cta1" disabled>Continuar →</button></div>
+    </div>
+
+    <!-- STEP 2 — Dados pessoais -->
+    <div class="step" id="s2">
+      <div class="q-label">Passo 2 de 5</div>
+      <h2 class="q-title">Me conta um pouco sobre você</h2>
+      <p class="q-sub">Essas informações ajudam a calibrar a intensidade e o volume do treino.</p>
+
+      <div class="form-row full">
+        <div class="field">
+          <label>Seu nome</label>
+          <input type="text" id="iName" placeholder="Como posso te chamar?" autocomplete="given-name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Idade</label>
+          <input type="number" id="iAge" placeholder="ex: 42" min="16" max="80" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Peso (kg)</label>
+          <input type="number" id="iWeight" placeholder="ex: 68" min="40" max="200" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Altura (cm)</label>
+          <input type="number" id="iHeight" placeholder="ex: 162" min="140" max="210" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Cidade</label>
+          <input type="text" id="iCity" placeholder="ex: Recife">
+        </div>
+      </div>
+
+      <div class="cta-wrap"><button class="btn-main" id="cta2">Continuar →</button></div>
+    </div>
+
+    <!-- STEP 3 — Objetivo -->
+    <div class="step" id="s3">
+      <div class="q-label">Passo 3 de 5</div>
+      <h2 class="q-title">Qual é o seu objetivo principal?</h2>
+      <p class="q-sub">Escolha o que faz mais sentido pra você agora — o programa vai evoluir com o tempo.</p>
+
+      <div class="opts" id="goalOpts">
+
+        <div class="opt" data-val="gordura">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Perder gordura</div>
+            <div class="opt-desc">Reduzir peso e medidas com saúde</div>
+          </div>
+        </div>
+
+        <div class="opt" data-val="massa">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Ganhar massa muscular</div>
+            <div class="opt-desc">Aumentar força e volume muscular</div>
+          </div>
+        </div>
+
+        <div class="opt" data-val="definicao">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Definição e tônus</div>
+            <div class="opt-desc">Corpo mais firme e delineado</div>
+          </div>
+        </div>
+
+        <div class="opt" data-val="qualidade">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Qualidade de vida</div>
+            <div class="opt-desc">Disposição, postura e bem-estar geral</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="cta-wrap"><button class="btn-main" id="cta3" disabled>Continuar →</button></div>
+    </div>
+
+    <!-- STEP 4 — Frequência -->
+    <div class="step" id="s4">
+      <div class="q-label">Passo 4 de 5</div>
+      <h2 class="q-title">Quantas vezes por semana você consegue treinar?</h2>
+      <p class="q-sub">Seja realista com a sua rotina. Consistência vale mais que frequência perfeita.</p>
+
+      <div class="opts grid-3" id="freqOpts">
+        <div class="opt freq-pill" data-val="2"><div class="freq-n">2×</div><div class="freq-l">por semana</div></div>
+        <div class="opt freq-pill" data-val="3"><div class="freq-n">3×</div><div class="freq-l">por semana</div></div>
+        <div class="opt freq-pill" data-val="4"><div class="freq-n">4×</div><div class="freq-l">por semana</div></div>
+        <div class="opt freq-pill" data-val="5"><div class="freq-n">5×</div><div class="freq-l">por semana</div></div>
+        <div class="opt freq-pill" data-val="6"><div class="freq-n">6×</div><div class="freq-l">por semana</div></div>
+        <div class="opt freq-pill" data-val="7"><div class="freq-n">7×</div><div class="freq-l">por semana</div></div>
+      </div>
+      <div class="cta-wrap"><button class="btn-main" id="cta4" disabled>Continuar →</button></div>
+    </div>
+
+    <!-- STEP 5 — Nível -->
+    <div class="step" id="s5">
+      <div class="q-label">Passo 5 de 5</div>
+      <h2 class="q-title">Qual sua experiência com musculação?</h2>
+      <p class="q-sub">Isso define a complexidade dos exercícios e a progressão de carga do seu programa.</p>
+
+      <div class="opts" id="levelOpts">
+
+        <div class="opt" data-val="iniciante">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Iniciante</div>
+            <div class="opt-desc">Menos de 6 meses de treino consistente</div>
+          </div>
+        </div>
+
+        <div class="opt" data-val="intermediaria">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Intermediária</div>
+            <div class="opt-desc">Treino consistente há mais de 6 meses</div>
+          </div>
+        </div>
+
+        <div class="opt" data-val="avancada">
+          <div class="opt-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="opt-body">
+            <div class="opt-name">Avançada</div>
+            <div class="opt-desc">Mais de 2 anos de treino sério</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="cta-wrap"><button class="btn-main" id="cta5" disabled>Ver meu programa →</button></div>
+    </div>
+
+    <!-- STEP 6 — Resultado -->
+    <div class="step" id="s6">
+      <div class="result-top">
+        <div class="result-badge">Programa gerado</div>
+        <div class="result-name" id="rName">Seu programa</div>
+        <div class="result-type" id="rType">Personal Training · Angélica Moura</div>
+      </div>
+
+      <div class="result-cards" id="rCards"></div>
+
+      <div class="tracking-header">
+        <span>Acompanhamento</span>
+        <div class="tracking-header-line"></div>
+      </div>
+      <div class="tracking-items">
+        <div class="tracking-item"><div class="tracking-dot"></div>Avaliação física completa antes de começar — composição corporal e histórico</div>
+        <div class="tracking-item"><div class="tracking-dot"></div>Progressão de carga registrada a cada sessão — sem estagnação</div>
+        <div class="tracking-item"><div class="tracking-dot"></div>Filmagem e correção de execução em tempo real durante o treino</div>
+        <div class="tracking-item"><div class="tracking-dot"></div>Reavaliação mensal de métricas e ajuste do programa</div>
+        <div class="tracking-item"><div class="tracking-dot"></div>Suporte via WhatsApp para dúvidas entre as sessões</div>
+      </div>
+
+      <p class="result-note">Este é o seu diagnóstico inicial. Para receber o programa completo com planilha de treino e progressão de cargas, fale com a Angélica.</p>
+
+      <div class="cta-wrap">
+        <a class="btn-main" id="rCta" href="#" target="_blank" rel="noopener">
+          Quero meu programa com a Angélica
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="btn-ghost" href="/">← Voltar ao início</a>
+      </div>
+    </div>
+
+  </div><!-- /steps-wrap -->
+</div><!-- /app -->
+
+<script>
+const S = { body: null, name: '', age: '', weight: '', height: '', city: '', goal: null, freq: null, level: null };
+let cur = 0;
+
+const header   = document.getElementById('appHeader');
+const backBtn  = document.getElementById('backBtn');
+const counter  = document.getElementById('stepCounter');
+const progFill = document.getElementById('progFill');
+const allSteps = document.querySelectorAll('.step');
+
+function go(n, dir) {
+  const prev = document.getElementById('s' + cur);
+  prev.classList.remove('active');
+  prev.style.animationName = dir === 'back' ? 'exitRight' : 'exitLeft';
+  prev.style.animationDuration = '.22s';
+  prev.style.animationFillMode = 'both';
+  setTimeout(() => { prev.style.cssText = ''; }, 260);
+
+  cur = n;
+  const next = document.getElementById('s' + n);
+  next.style.animationName = dir === 'back' ? 'stepInRev' : 'stepIn';
+  next.style.animationDuration = '.32s';
+  next.style.animationFillMode = 'both';
+  next.classList.add('active');
+
+  if (n === 0) {
+    header.classList.remove('visible');
+  } else {
+    header.classList.add('visible');
+    const pct = n === 6 ? 100 : ((n - 1) / 4) * 100;
+    progFill.style.width = pct + '%';
+    counter.textContent = n < 6 ? `Passo ${n} de 5` : 'Concluído';
+    backBtn.classList.toggle('hidden', n <= 1);
+  }
+}
+
+document.getElementById('startBtn').addEventListener('click', () => go(1, 'fwd'));
+backBtn.addEventListener('click', () => { if (cur > 1) go(cur - 1, 'back'); });
+
+/* single-select helper */
+function wire(containerId, stateKey, ctaId, next) {
+  const box = document.getElementById(containerId);
+  const cta = document.getElementById(ctaId);
+  box.querySelectorAll('.opt').forEach(o => {
+    o.addEventListener('click', () => {
+      box.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+      o.classList.add('sel');
+      S[stateKey] = o.dataset.val;
+      if (cta) cta.disabled = false;
+    });
+  });
+  if (cta && next) cta.addEventListener('click', () => { if (!cta.disabled) next(); });
+}
+
+wire('bodyOpts',  'body',  'cta1', () => go(2, 'fwd'));
+wire('goalOpts',  'goal',  'cta3', () => go(4, 'fwd'));
+wire('freqOpts',  'freq',  'cta4', () => go(5, 'fwd'));
+wire('levelOpts', 'level', 'cta5', () => { buildResult(); go(6, 'fwd'); });
+
+document.getElementById('cta2').addEventListener('click', () => {
+  S.name   = document.getElementById('iName').value.trim();
+  S.age    = document.getElementById('iAge').value;
+  S.weight = document.getElementById('iWeight').value;
+  S.height = document.getElementById('iHeight').value;
+  S.city   = document.getElementById('iCity').value.trim();
+  go(3, 'fwd');
+});
+
+function buildResult() {
+  const goals = {
+    gordura:  { label: 'Perda de gordura',    treino: 'Musculação + Circuito Metabólico',   foco: 'Déficit calórico com preservação muscular',        abordagem: 'Alta densidade — menos descanso, mais volume total' },
+    massa:    { label: 'Ganho de massa',       treino: 'Musculação com Progressão de Carga', foco: 'Sobrecarga progressiva + superávit calórico',       abordagem: 'Splits com foco em força e hipertrofia' },
+    definicao:{ label: 'Definição e tônus',   treino: 'Musculação + Cardio Moderado',        foco: 'Manutenção de massa + redução de gordura',          abordagem: 'Treino split com intensidade controlada' },
+    qualidade:{ label: 'Qualidade de vida',   treino: 'Musculação Funcional',                foco: 'Mobilidade, força e bem-estar geral',               abordagem: 'Treinos completos com variações funcionais' },
+  };
+  const g = goals[S.goal] || goals.qualidade;
+  const first = S.name ? S.name.split(' ')[0] : 'Seu';
+
+  document.getElementById('rName').textContent = S.name ? `Olá, ${first}` : 'Seu programa';
+  document.getElementById('rType').textContent = `${g.label} · Personal Training`;
+
+  const freq = S.freq ? `${S.freq}× por semana` : '3× por semana';
+  const level = { iniciante: 'Iniciante', intermediaria: 'Intermediária', avancada: 'Avançada' }[S.level] || 'Iniciante';
+  const body  = { leve: 'Magra', media: 'Média', volume: 'Com volume' }[S.body] || 'Média';
+
+  const cards = [
+    { label: 'Tipo de treino',    val: g.treino,       svg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
+    { label: 'Foco principal',    val: g.foco,         svg: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>' },
+    { label: 'Frequência ideal',  val: freq,           svg: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+    { label: 'Abordagem',         val: g.abordagem,    svg: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' },
+    { label: 'Perfil',            val: `${level} · Corpo ${body}`, svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+  ];
+
+  document.getElementById('rCards').innerHTML = cards.map(c => `
+    <div class="result-card">
+      <div class="result-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg>
+      </div>
+      <div>
+        <div class="result-card-label">${c.label}</div>
+        <div class="result-card-val">${c.val}</div>
+      </div>
+    </div>`).join('');
+
+  const msg = `Oi Angélica! Fiz o quiz no seu site. Meu objetivo é ${g.label.toLowerCase()}, treino ${freq} e sou ${level.toLowerCase()}. Quero saber mais sobre o programa!`;
+  document.getElementById('rCta').href = `https://wa.me/5581991942028?text=${encodeURIComponent(msg)}`;
+}
+</script>
+</body>
+</html>

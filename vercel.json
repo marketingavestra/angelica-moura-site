@@ -5,7 +5,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/site", "destination": "/site.html" }
+    { "source": "/site", "destination": "/site.html" },
+    { "source": "/app",  "destination": "/app.html" }
   ],
   "headers": [
     {
