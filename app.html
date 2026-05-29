@@ -110,17 +110,36 @@ body::before {
 .step-welcome {
   align-items: center; justify-content: center; text-align: center;
 }
-.welcome-av {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(140deg, #6D28D9 0%, #4C1D95 100%);
-  border: 1px solid rgba(167,139,250,.2);
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 24px;
+/* ── Top home link ── */
+.home-link {
+  position: fixed; top: 16px; left: 16px; z-index: 20;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 100px;
+  background: rgba(7,7,13,.75); border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  font-size: 12px; font-weight: 600; color: var(--sub);
+  text-decoration: none;
+  transition: color .18s ease, border-color .18s ease;
 }
-.welcome-av span {
+.home-link:hover { color: var(--white); border-color: rgba(167,139,250,.25); }
+
+.welcome-av {
+  width: 92px; height: 92px; border-radius: 50%;
+  background: linear-gradient(140deg, #6D28D9 0%, #4C1D95 100%);
+  border: 2px solid rgba(167,139,250,.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  position: relative;
+}
+.welcome-av img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.welcome-av .av-initials {
   font-family: 'Fraunces', serif;
-  font-size: 22px; font-weight: 600; font-style: italic;
+  font-size: 24px; font-weight: 600; font-style: italic;
   color: rgba(255,255,255,.9);
+  position: absolute;
 }
 .welcome-title {
   font-family: 'Fraunces', serif;
@@ -327,6 +346,11 @@ body::before {
 </head>
 <body>
 
+<a class="home-link" href="/">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+  Voltar
+</a>
+
 <div class="app">
 
   <!-- Header -->
@@ -345,7 +369,10 @@ body::before {
 
     <!-- STEP 0 — Welcome -->
     <div class="step step-welcome active" id="s0">
-      <div class="welcome-av"><span>AM</span></div>
+      <div class="welcome-av">
+        <img src="avatar.jpg" alt="Angélica Moura" onerror="this.style.display='none'">
+        <span class="av-initials">AM</span>
+      </div>
       <h1 class="welcome-title">Vamos montar<br>o seu treino</h1>
       <p class="welcome-sub">5 perguntas rápidas. No final você recebe um programa personalizado e pode falar direto com a Angélica.</p>
       <div class="welcome-chips">
