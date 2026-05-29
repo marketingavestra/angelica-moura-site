@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Angélica Moura | Personal Trainer — Recife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:      #07070d;
+  --surface: rgba(255,255,255,.028);
+  --line:    rgba(255,255,255,.07);
+  --purple:  #6D28D9;
+  --lilac:   #a78bfa;
+  --white:   #f5f5f7;
+  --sub:     rgba(245,245,247,.38);
+  --ease:    cubic-bezier(.22,1,.36,1);
+}
+
+html { background: var(--bg); min-height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--white);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 90% 50% at 50% -8%,
+    rgba(109,40,217,.12) 0%, transparent 58%);
+}
+
+.page {
+  position: relative; z-index: 1;
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 64px 24px 56px;
+}
+
+.wrap {
+  width: 100%; max-width: 380px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* ── Avatar ── */
+.av {
+  width: 78px; height: 78px; border-radius: 50%;
+  background: linear-gradient(140deg, #6D28D9 0%, #4C1D95 100%);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(167,139,250,.2);
+  margin-bottom: 18px;
+  animation: up .5s var(--ease) .05s both;
+}
+.av span {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px; font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,.9); letter-spacing: 2px;
+}
+
+/* ── Identity ── */
+.name {
+  font-size: 22px; font-weight: 800; letter-spacing: -.5px;
+  color: var(--white); text-align: center;
+  animation: up .5s var(--ease) .12s both;
+}
+.title {
+  margin-top: 5px;
+  font-size: 10px; font-weight: 500; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(167,139,250,.55);
+  animation: up .5s var(--ease) .18s both;
+}
+.tagline {
+  margin-top: 12px;
+  font-family: 'Fraunces', serif;
+  font-size: 13px; font-weight: 300; font-style: italic;
+  color: var(--sub); text-align: center; line-height: 1.7; max-width: 230px;
+  animation: up .5s var(--ease) .24s both;
+}
+
+/* ── Divider ── */
+.sep {
+  width: 24px; height: 1px;
+  background: rgba(167,139,250,.3);
+  margin: 22px 0;
+  animation: up .4s var(--ease) .3s both;
+}
+
+/* ── Buttons ── */
+.links { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+
+.btn {
+  display: flex; align-items: center; gap: 13px;
+  width: 100%; padding: 13px 15px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--white); text-decoration: none;
+  transition: background .18s ease, border-color .18s ease, transform .2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover  { background: rgba(109,40,217,.09); border-color: rgba(167,139,250,.2); transform: translateY(-1px); }
+.btn:active { transform: scale(.98); transition-duration: .07s; }
+
+.btn.featured {
+  background: rgba(109,40,217,.16);
+  border-color: rgba(167,139,250,.25);
+}
+.btn.featured:hover { background: rgba(109,40,217,.24); border-color: rgba(167,139,250,.38); }
+
+.icon { width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: rgba(167,139,250,.65); }
+.icon svg { display: block; }
+
+.t      { flex: 1; }
+.t-main { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.t-sub  { font-size: 11px; color: var(--sub); margin-top: 1px; }
+
+.arr { font-size: 15px; color: rgba(167,139,250,.3); flex-shrink: 0; transition: transform .18s var(--ease), color .18s ease; }
+.btn:hover .arr { transform: translateX(3px); color: var(--lilac); }
+
+.btn:nth-child(1) { animation: up .46s var(--ease) .36s both; }
+.btn:nth-child(2) { animation: up .46s var(--ease) .42s both; }
+.btn:nth-child(3) { animation: up .46s var(--ease) .48s both; }
+.btn:nth-child(4) { animation: up .46s var(--ease) .54s both; }
+.btn:nth-child(5) { animation: up .46s var(--ease) .60s both; }
+.btn:nth-child(6) { animation: up .46s var(--ease) .66s both; }
+
+.foot {
+  margin-top: 30px;
+  font-size: 10px; color: rgba(255,255,255,.12);
+  letter-spacing: 2px; text-transform: uppercase; text-align: center;
+  animation: up .4s var(--ease) .78s both;
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .page { padding: 48px 18px 44px; }
+  .name { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="wrap">
+
+    <div class="av"><span>AM</span></div>
+
+    <div class="name">Angélica Moura</div>
+    <div class="title">Personal Trainer · Recife, PE</div>
+    <p class="tagline">"Musculação real pra mulher que quer resultado"</p>
+
+    <div class="sep"></div>
+
+    <div class="links">
+
+      <a class="btn featured"
+         href="https://wa.me/5581991942028?text=Oi%20Ang%C3%A9lica%2C%20vi%20seu%20Instagram%20e%20quero%20saber%20mais%20sobre%20o%20treino"
+         target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Fale comigo no WhatsApp</div>
+          <div class="t-sub">Vamos agendar seu treino</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/mourangelica" target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Instagram</div>
+          <div class="t-sub">@mourangelica</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/mourangelica" target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M6 8H5a4 4 0 0 0 0 8h1"/>
+            <line x1="6" y1="12" x2="18" y2="12"/>
+            <rect x="6" y="7" width="3" height="10" rx="1"/>
+            <rect x="15" y="7" width="3" height="10" rx="1"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Exercícios e dicas de treino</div>
+          <div class="t-sub">Vídeos dos alunos em aula</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/mourangelica" target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Resultados dos alunos</div>
+          <div class="t-sub">Transformações reais</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/mourangelica" target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Flat em Praia dos Carneiros</div>
+          <div class="t-sub">Aluguel por temporada</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+      <a class="btn" href="site.html">
+        <div class="icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </div>
+        <div class="t">
+          <div class="t-main">Ver serviços e treinos</div>
+          <div class="t-sub">Avaliação gratuita disponível</div>
+        </div>
+        <div class="arr">›</div>
+      </a>
+
+    </div>
+
+    <div class="foot">© Angélica Moura · Personal Trainer · Recife</div>
+
+  </div>
+</main>
+</body>
+</html>
