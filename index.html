@@ -52,17 +52,25 @@ body::before {
 
 /* ── Avatar ── */
 .av {
-  width: 78px; height: 78px; border-radius: 50%;
+  width: 82px; height: 82px; border-radius: 50%;
   background: linear-gradient(140deg, #6D28D9 0%, #4C1D95 100%);
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(167,139,250,.2);
+  border: 2px solid rgba(167,139,250,.25);
   margin-bottom: 18px;
+  overflow: hidden;
   animation: up .5s var(--ease) .05s both;
+  position: relative;
+}
+.av img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 .av span {
   font-family: 'Fraunces', Georgia, serif;
   font-size: 22px; font-weight: 300; font-style: italic;
   color: rgba(255,255,255,.9); letter-spacing: 2px;
+  position: absolute;
 }
 
 /* ── Identity ── */
@@ -150,7 +158,10 @@ body::before {
 <main class="page">
   <div class="wrap">
 
-    <div class="av"><span>AM</span></div>
+    <div class="av">
+      <img src="avatar.jpg" alt="Angélica Moura" onerror="this.style.display='none'">
+      <span>AM</span>
+    </div>
 
     <div class="name">Angélica Moura</div>
     <div class="title">Personal Trainer · Recife, PE</div>
